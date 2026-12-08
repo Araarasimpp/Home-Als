@@ -203,7 +203,10 @@ export class CambioRolComponent implements OnInit, OnDestroy {
 
   /** true si la persona tiene más de un rol (los layouts muestran su botón solo así). */
   get disponible(): boolean {
-    return this.roles.length > 1;
+    // Se lee del perfil (señal): así la pantalla que lo pregunta se actualiza
+    // cuando el perfil termina de cargar, aunque este componente cargue después.
+    const p = this.supabase.perfil();
+    return (p?.roles?.length ?? this.roles.length) > 1;
   }
 
   get etiquetaActual(): string {

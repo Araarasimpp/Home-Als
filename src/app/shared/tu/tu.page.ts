@@ -416,10 +416,10 @@ const normal = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLower
       }
 
       <section class="tu-cab">
-        <button type="button" class="tu-nota" [disabled]="!cr.disponible" (click)="cr.abrir()"
-          [attr.aria-label]="cr.disponible ? 'Cambiar de rol: trabajando como ' + rolActual() : 'Trabajando como ' + rolActual()">
+        <button type="button" class="tu-nota" [disabled]="!puedeCambiar()" (click)="cr.abrir()"
+          [attr.aria-label]="puedeCambiar() ? 'Cambiar de rol: trabajando como ' + rolActual() : 'Trabajando como ' + rolActual()">
           <span class="tu-punto"></span>Trabajando como {{ rolActual() }}
-          @if (cr.disponible) { <ion-icon name="swap-horizontal-outline" aria-hidden="true"></ion-icon> }
+          @if (puedeCambiar()) { <ion-icon name="swap-horizontal-outline" aria-hidden="true"></ion-icon> }
         </button>
         <a class="tu-foto" [routerLink]="base + '/perfil'" aria-label="Mi perfil: cambiar foto y nombre">
           <app-avatar [nombre]="supabase.perfil()?.nombre" [url]="supabase.perfil()?.avatar_url" [size]="104"></app-avatar>
@@ -452,7 +452,7 @@ const normal = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLower
         }
         <h3 class="tu-tit">Preferencias</h3>
         <div class="tu-grupo">
-          @if (cr.disponible) {
+          @if (puedeCambiar()) {
             <button type="button" class="tu-fila" (click)="cr.abrir()">
               <span class="tu-ico"><ion-icon name="swap-horizontal-outline"></ion-icon></span>
               <span class="tu-txt"><span>Cambiar de rol</span><small>{{ rolActual() }}</small><ion-icon class="tu-flecha" name="chevron-forward-outline"></ion-icon></span>
@@ -501,6 +501,8 @@ export class TuPage implements AfterViewInit, OnDestroy {
     const r = this.supabase.perfil()?.role;
     return r ? ETIQUETA_ROL[r] : '';
   });
+  /** Tiene más de un rol: se muestra cómo cambiar (se lee del perfil, que ya está cargado) */
+  puedeCambiar = computed(() => (this.supabase.perfil()?.roles?.length ?? 0) > 1);
   rolesTexto = computed(() => {
     const p = this.supabase.perfil();
     const roles = p?.roles?.length ? p.roles : p?.role ? [p.role] : [];
