@@ -154,8 +154,7 @@ export const ROTULO_CSS = `
     /* En impresión, 100vh es el alto disponible de la página (ya sin márgenes) */
     height: 100vh;
     padding: 2.5mm 3mm 2mm;
-    border: 0.3mm solid #000;
-    border-radius: 3mm;
+    /* Sin borde exterior: la etiqueta ya tiene su propio borde de papel */
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -250,7 +249,7 @@ export const ROTULO_CSS = `
      real. Nada de esto se imprime. */
   @media screen {
     body { background: #f4f5f7; padding: 16px 0; }
-    .rotulo { width: 100mm; height: 100mm; margin: 0 auto 16px; background: #fff; }
+    .rotulo { width: 100mm; height: 100mm; margin: 0 auto 16px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
   }
 `;
 
