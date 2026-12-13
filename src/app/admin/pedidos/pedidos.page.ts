@@ -553,6 +553,23 @@ export class PedidosPage implements OnInit, OnDestroy {
     }
   }
 
+  /** Pedido cancelado → vuelve a Alistados (se descuenta otra vez el stock). */
+  async deshacerCancelacion(pedido: PedidoFila): Promise<void> {
+    this.menuAbiertoId = null;
+    if (pedido.estado !== 'cancelado') return;
+    const confirmado = confirm(
+      `¿Deshacer la cancelación del pedido #${pedido.numero} de ${pedido.cliente_nombre}? Vuelve a Alistados y se descuenta otra vez el stock.`
+    );
+    if (!confirmado) return;
+    const { error } = await this.supabase.client.rpc('deshacer_cancelacion', { p_pedido_id: pedido.id });
+    if (!error) {
+      await this.cargarPedidos();
+    } else {
+      alert(error.message);
+      this.cdr.detectChanges();
+    }
+  }
+
   async eliminarPedido(pedido: PedidoFila): Promise<void> {
     this.menuAbiertoId = null;
     if (pedido.estado === 'entregado') return;

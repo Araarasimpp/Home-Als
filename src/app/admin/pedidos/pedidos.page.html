@@ -221,6 +221,9 @@
                 <button role="menuitem" *ngIf="editable(p)" (click)="cancelarPedido(p)">
                   Cancelar pedido
                 </button>
+                <button role="menuitem" *ngIf="p.estado === 'cancelado' && p.canal !== 'local'" (click)="deshacerCancelacion(p)">
+                  Deshacer cancelación
+                </button>
                 <button role="menuitem" class="danger" *ngIf="p.estado !== 'entregado'" (click)="eliminarPedido(p)">Eliminar pedido</button>
               </div>
             </ng-container>
